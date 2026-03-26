@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estimasi Ukuran Produk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>🏠 Estimasi Dimensi Produk</h2>
+    
+    <div class="info-panel">
+      <strong>💡 Cara Penggunaan:</strong> Masukkan tinggi badan Anda untuk referensi, lalu tambahkan produk dengan dimensi yang ingin dibandingkan. Aplikasi akan menampilkan perbandingan visual antara tinggi badan dan produk Anda.
+    </div>
+    
+    <div id="alertContainer"></div>
+    
+    <div class="control-panel">
+      <div class="control-group">
+        <label>👤 Tinggi Badan (cm):</label>
+        <input id="tinggiManusia" type="number" value="170" min="50" max="300" />
+        <button onclick="simpanTinggi()">💾 Simpan</button>
+      </div>
+      
+      <div class="control-group">
+        <label>🎨 Mode Tampilan:</label>
+        <select id="mode" onchange="gambarUlang()">
+          <option value="2d">2D</option>
+          <option value="3d">3D</option>
+        </select>
+      </div>
+      
+      <div class="control-group">
+        <button onclick="tambahProduk()">➕ Tambah Produk</button>
+        <button onclick="resetSemua()">🔄 Reset Semua</button>
+      </div>
+    </div>
+    
+    <div id="produkContainer"></div>
+    
+    <div class="canvas-container">
+      <canvas id="kanvas" width="1200" height="700"></canvas>
+      <div class="zoom-controls">
+        <button onclick="zoom(1.2)">🔍 Zoom In</button>
+        <button onclick="zoom(0.8)">🔍 Zoom Out</button>
+        <button onclick="resetZoom()">📏 Reset Zoom</button>
+      </div>
+      <div id="legend" class="legend"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+  
